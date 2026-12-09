@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The range includes the one-vertex case, trivial group, and trivial actions. Connectedness, faithfulness, blending, and freeness are optional.",
+      "clause": "universal-target",
+      "conclusion": "The frozen proposition asserts that every allowed structure is factorizable. Its negation answers the existence question on page 28 affirmatively.",
+      "definitions": "A structure is the weighted complex together with the compatible vertex and multifacet actions, and Factorizable is the property in Definition 36.",
+      "dependencies": "The proposition applies the local Factorizable definition with the same weight and actions and depends on their weightedness and compatibility predicates.",
+      "hypotheses": "The weighted-complex axioms, Group and Fintype instances, and compatibility together are exactly the premises under which factorizability is tested.",
+      "nonvacuity": "The class of structures is inhabited by a one-vertex complex with all weights one and the trivial group acting on its vertex and facet copy.",
+      "quantifiers": "The universal target ranges over n, the natural-valued weight function, the finite group, and both actions for every compatible choice.",
+      "scope_and_credit": "The paper authors ask the existence question in Question 38 and repeat it in Section 7. The frozen target uses the universal polarity of the cited Lean claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the vertex set still has one element. The empty subset is included and nonsingleton subsets may have weight zero when the divisibility condition allows it.",
+      "clause": "weights",
+      "conclusion": "WeightedSimplicialComplex is the premise collecting the paper’s exact divisor condition and standing singleton condition.",
+      "definitions": "Fin (n + 1) represents vertices 0 through n, its Finsets represent all subsets, and natural-valued weights encode Definition 1.",
+      "dependencies": "The definition uses finite subsets, natural divisibility, and the ordinary subset relation. Facet formation then uses the nonzero-weight predicate.",
+      "hypotheses": "The two conjuncts are divisibility whenever S is contained in T, in that direction, and nonzero weight at each singleton.",
+      "nonvacuity": "The constant weight one is an instance for every n. Nonzero singleton weights also guarantee a nonzero simplex at each vertex.",
+      "quantifiers": "For each natural n, the weight function is defined on every vertex subset. Divisibility is required for every nested pair and nonzero weight for each vertex singleton.",
+      "scope_and_credit": "The divisor and singleton conditions are from Definition 1(i)–(ii) on page 5. The characteristic-function subcase is included within the weighted definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Facets of weight one have one copy. Zero-weight subsets are excluded from facet formation. Several distinct copies with the same collapse remain distinct.",
+      "clause": "multifacets-and-incidence",
+      "conclusion": "The resulting types represent the paper’s global and vertex-local multifacet sets with exactly the prescribed multiplicities.",
+      "definitions": "The sigma type pairs a facet with its copy index, collapse returns the underlying facet, and Incident selects exactly the copies of facets containing the vertex.",
+      "dependencies": "The sigma type uses the maximal predicate on finite vertex subsets, and the incident subtype uses the collapse map to forget the copy index.",
+      "hypotheses": "Facet maximality is taken among nonzero-weight subsets. A copy index is in Fin of its own facet weight, and incidence uses containment in the collapsed facet.",
+      "nonvacuity": "Each vertex belongs to a nonzero singleton which extends to a maximal nonzero subset by finiteness. Its positive weight provides an incident multifacet.",
+      "quantifiers": "Every inclusion-maximal nonzero-weight subset contributes one copy for each element of its weight-index type. Incidence is defined for each vertex.",
+      "scope_and_credit": "Definition 1(ii) on page 5 introduces facets, multifacets and collapse. The Lean copy index makes the multiplicities of the source multiset explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The vertex action can be trivial while the copies are permuted over a fixed facet. Both trivial and nonfaithful actions are within the paper’s scope.",
+      "clause": "compatible-actions",
+      "conclusion": "Compatible asserts weight invariance and G-linearity of collapse, precisely the two requirements of Definition 4(i).",
+      "definitions": "The induced action on subsets is the image under vertex permutation, and collapse equivariance compares the moved copy with the moved underlying facet.",
+      "dependencies": "The first equality uses Finset.image for the vertex action. The second uses collapse and provides the incidence relation needed for label transport.",
+      "hypotheses": "Group and Fintype express the finite group convention. The two MulAction arguments supply the action laws on vertices and on the multifacet type.",
+      "nonvacuity": "Both identity actions satisfy compatibility. Example 37(ii) also gives a compatible action fixing vertices while exchanging two edge copies.",
+      "quantifiers": "For every finite group and every pair of actions, both equalities range over all group elements and respectively all vertex subsets and all multifacets.",
+      "scope_and_credit": "Definition 4(i)(a)–(b) and Remark 5(i) are on page 7. Freeness of Definition 4(ii) is a separate property.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity fixes every labeling. A vertex stabilizer restricts pullback to the same incident set even if it permutes copies within that set.",
+      "clause": "inverse-pullback",
+      "conclusion": "The local function has domain Incident at gi and codomain the original label type. The frozen count uses the same inverse pullback globally.",
+      "definitions": "The value of a transported labeling at x is its old value at g inverse acting on x. The global labeling uses the same rule on the whole multifacet set.",
+      "dependencies": "The Lean transport uses the second conjunct of Compatible and inv_smul_smul. The global inverse pullback expression is in Target.lean line 49.",
+      "hypotheses": "The action and collapse compatibility imply that the inverse of g sends each copy incident to gi to a copy incident to i, making local evaluation well-defined.",
+      "nonvacuity": "The transport exists for every local labeling, including one using a singleton label set. Compatibility holds for identity actions and for nontrivial refinements.",
+      "quantifiers": "For every group element, global labels use inverse pullback on all copies, and a local labeling at each i transports to a local labeling at gi.",
+      "scope_and_credit": "Definition 3(ii) on pages 6–7 fixes the action on functions and their translated domains. Definition 4(i)(b) supplies the compatible collapse.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Whenever alpha exists, choosing gamma equal to alpha and identity witnesses gives K at least one. Empty label sets with no global labeling require no count equation.",
+      "clause": "stabilizer-count",
+      "conclusion": "Each qualifying gamma contributes once. The finite tuple of witnesses in the paper and the independent existential at every vertex give equivalent predicates.",
+      "definitions": "K is the cardinality of a subtype of functions on all multifacets whose inverse pullbacks agree with the prescribed local restrictions.",
+      "dependencies": "Nat.card counts the subtype of labels. Subtype.restrict evaluates on the vertex incident copies, and B.smul by the inverse implements the paper’s function action.",
+      "hypotheses": "At each vertex the chosen group element must fix it and give equality of local restriction functions. The stabilizer witness is inside the vertex quantifier.",
+      "nonvacuity": "With a singleton I there is a unique labeling and it qualifies, so its count is one. More generally every supplied alpha qualifies for its own count.",
+      "quantifiers": "For each global alpha over the chosen finite I, count global gamma such that every vertex admits its own group element fixing that vertex.",
+      "scope_and_credit": "The count under Definition 36 and Eq. (9) on page 27 is over labelings. Its witnesses are the vertex-stabilizing elements specified in the definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty label set is included by m = 0. Under the singleton assumption each incident domain is inhabited, so there are no local labels into Fin 0.",
+      "clause": "finite-labels-and-positive-factors",
+      "conclusion": "The first conjunct is 0 < C i beta for every i and beta, with the family chosen after m and before the global labelings.",
+      "definitions": "Fin m represents a label set of cardinality m. The dependent function C assigns a real number to each vertex and incident-label function.",
+      "dependencies": "A bijection I with Fin of its cardinality relabels local and global maps and preserves pullback, restrictions, and K. The factor codomain is Real.",
+      "hypotheses": "Every entry of C is strictly positive. The same C must subsequently satisfy the equivariance and product requirements for the selected label set.",
+      "nonvacuity": "For a singleton label set the identity choice for every factor is strictly positive, is equivariant, and satisfies every product equation because K is one.",
+      "quantifiers": "For each finite index set, there must be one simultaneous family of factors for every vertex and every local labeling at that vertex.",
+      "scope_and_credit": "Definition 36 on page 27 supplies the quantifier over each finite I and the strict positivity condition for the single family of local factors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity condition is automatic. A stabilizer can impose equality between distinct local labels at the same vertex when it permutes incident copies.",
+      "clause": "factor-equivariance",
+      "conclusion": "The factor at the moved vertex and transported local labeling equals the original factor at i and beta, in the same family C.",
+      "definitions": "The moved index is g acting on i, paired with the transported beta, whose domain is the incident set at the moved vertex.",
+      "dependencies": "The equation uses A.smul for the vertex action and the inverse-pullback transport defined using compatibility in Target.lean lines 33–41.",
+      "hypotheses": "The group action and compatible collapse make the moved label well-typed. The family already ranges over all vertex and local-label pairs at this m.",
+      "nonvacuity": "For any finite label set the constant-one family satisfies equivariance and positivity. The product condition supplies the remaining constraint on this family.",
+      "quantifiers": "For the family chosen at a given m, the constraint holds for every g in G, every vertex i, and every local beta at i.",
+      "scope_and_credit": "Definition 36 on page 27 requires C at the transported vertex and label to equal C at the original vertex and label for all g, i and beta.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 there is one factor. For m = 0 there are no global labels because there is a multifacet, and thus no global product equation to impose.",
+      "clause": "product-equations",
+      "conclusion": "The finite vertex product of local factors equals K_alpha to the power minus one, giving all of Eq. (9) in the factorizability predicate.",
+      "definitions": "At each vertex the factor is evaluated at alpha restricted to the local multifacets. The right side is the inverse in the reals of the natural count cast to reals.",
+      "dependencies": "The formula uses the finite product over Fin (n + 1), Subtype.restrict to Incident, K from the stabilizer subtype, and the real cast and inverse.",
+      "hypotheses": "The same positive equivariant family is used for all alpha. For each alpha the count has the identity witnesses, so the reciprocal is taken of a positive real.",
+      "nonvacuity": "At m = 1 there is one global labeling, its count is one, and choosing all factors one gives a product of one. The registered refutation uses m = 2.",
+      "quantifiers": "For a fixed m and the family already selected for it, the product identity holds for every global alpha and multiplies over all vertices.",
+      "scope_and_credit": "This is Eq. (9) in Definition 36 on page 27. Proposition 39(iii)–(iv) later uses factorizability as a hypothesis for rank inequalities.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "45253ab4ebbbe40c92956f11e183dc275ba924e9f668a49a0b87e1223020fe06",
+  "repository": "lean4human/L4H-20261209-200031-1E7C-DeLasCuevasKlinglerNetzerFactorizability38",
+  "reviewer_operation": "site-review-n9IXIH0JH7BvN5ZcYQGWy9qKV9kMIS_d8EDJ37i-4iw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question 38 and its Section 7 restatement ask for existence of a non-factorizable structure. Definition 1 accounts for the weights, copies and incidence, and Definition 3(ii), Definition 4(i), and Remark 5(i) give the inverse-pullback and finite compatible action requirements. Definition 36 and Eq. (9) give the stabilizer count, all finite label sets, and every positivity, equivariance and product constraint. The frozen target covers these clauses with a universal claim, whose negation answers the complete existence question.",
+  "source_digest": "308c654739b7050f6daa96c07131d5c9d1590fd1bb35155272589afa9ae0965b",
+  "target_id": "proposition"
+}

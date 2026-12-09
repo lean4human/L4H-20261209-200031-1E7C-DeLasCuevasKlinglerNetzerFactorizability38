@@ -1,0 +1,125 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Is every pair $(\\Omega,G)$ satisfying the assumptions below factorizable?",
+      "id": "universal-target",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (ω : Finset (Fin (n + 1)) → ℕ), DeLasCuevasQuestion38.WeightedSimplicialComplex ω →\n    ∀ (G : Type) [Group G] [Fintype G]\n      (A : MulAction G (Fin (n + 1))) (B : MulAction G (DeLasCuevasQuestion38.Multifacet ω))\n      (h : DeLasCuevasQuestion38.Compatible ω G A B),\n      DeLasCuevasQuestion38.Factorizable ω G A B h",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take any $n\\in\\mathbb N$ and any weight function $\\Omega:\\mathcal P([n])\\to\\mathbb N$ on $[n]=\\{0,\\ldots,n\\}$ with $\\Omega(S)\\mid\\Omega(T)$ whenever $S\\subseteq T$ and $\\Omega(\\{i\\})\\ne 0$ for each vertex $i$.",
+      "id": "weights",
+      "lean_fragment": "def DeLasCuevasQuestion38.WeightedSimplicialComplex {n : ℕ} (ω : Finset (Fin (n + 1)) → ℕ) : Prop :=\n  (∀ S T, S ⊆ T → ω S ∣ ω T) ∧ ∀ i, ω {i} ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A facet is an inclusion-maximal subset of nonzero weight. The set $\\widetilde{\\mathcal F}$ consists of $\\Omega(F)$ distinct copies of each facet $F$. Write $c$ for the map sending each copy to its underlying facet and $\\widetilde{\\mathcal F}_i=\\{x\\in\\widetilde{\\mathcal F}:i\\in c(x)\\}$.",
+      "id": "multifacets-and-incidence",
+      "lean_fragment": "def DeLasCuevasQuestion38.Multifacet {n : ℕ} (ω : Finset (Fin (n + 1)) → ℕ) :=\n  Σ F : {S // Maximal (fun T => ω T ≠ 0) S}, Fin (ω F.val)\n\n/-- The collapse map forgets the copy index. -/\ndef DeLasCuevasQuestion38.collapse {n : ℕ} {ω : Finset (Fin (n + 1)) → ℕ}\n    (x : DeLasCuevasQuestion38.Multifacet ω) : Finset (Fin (n + 1)) := x.1.val\n\n/-- The local multifacets at a vertex. -/\ndef DeLasCuevasQuestion38.Incident {n : ℕ} (ω : Finset (Fin (n + 1)) → ℕ) (i : Fin (n + 1)) :=\n  {x : DeLasCuevasQuestion38.Multifacet ω // i ∈ DeLasCuevasQuestion38.collapse x}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The finite group $G$ acts on vertices and on multifacets. The actions satisfy $\\Omega(gS)=\\Omega(S)$ and $c(gx)=g\\,c(x)$ for all $g\\in G$, vertex subsets $S$ and multifacets $x$.",
+      "id": "compatible-actions",
+      "lean_fragment": "def DeLasCuevasQuestion38.Compatible {n : ℕ} (ω : Finset (Fin (n + 1)) → ℕ) (G : Type) [Group G]\n    (A : MulAction G (Fin (n + 1))) (B : MulAction G (DeLasCuevasQuestion38.Multifacet ω)) : Prop :=\n  letI := A\n  letI := B\n  (∀ (g : G) (S : Finset (Fin (n + 1))), ω (S.image (g • ·)) = ω S) ∧\n    ∀ (g : G) (x : DeLasCuevasQuestion38.Multifacet ω), DeLasCuevasQuestion38.collapse (g • x) = (DeLasCuevasQuestion38.collapse x).image (g • ·)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $({}^g\\gamma)(x)=\\gamma(g^{-1}x)$. For a local labeling $\\beta:\\widetilde{\\mathcal F}_i\\to I$, the same inverse pullback defines $({}^g\\beta)(x)=\\beta(g^{-1}x)$ on $\\widetilde{\\mathcal F}_{gi}$.",
+      "id": "inverse-pullback",
+      "lean_fragment": "def DeLasCuevasQuestion38.transport {n : ℕ} {ω : Finset (Fin (n + 1)) → ℕ} {G : Type} [Group G]\n    {A : MulAction G (Fin (n + 1))} {B : MulAction G (DeLasCuevasQuestion38.Multifacet ω)}\n    (h : DeLasCuevasQuestion38.Compatible ω G A B) {ι : Type} (g : G) (i : Fin (n + 1))\n    (β : DeLasCuevasQuestion38.Incident ω i → ι) : DeLasCuevasQuestion38.Incident ω (A.smul g i) → ι :=\n  letI := A\n  letI := B\n  fun x => β ⟨g⁻¹ • x.val, by\n    rw [h.2]\n    exact Finset.mem_image.mpr ⟨g • i, x.property, inv_smul_smul g i⟩⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For any finite index set $I$ and global labeling $\\alpha:\\widetilde{\\mathcal F}\\to I$, write $\\alpha|_i$ for its restriction to $\\widetilde{\\mathcal F}_i$. Set\n$$\nK_\\alpha =\n\\left|\\left\\{\\gamma:\\widetilde{\\mathcal F}\\to I \\ \\middle|\\\n\\forall i\\in[n]\\ \\exists g_i\\in G,\\quad\ng_i i=i\\ \\text{and}\\ ({}^{g_i}\\gamma)|_i=\\alpha|_i\n\\right\\}\\right|.\n$$\nHere $({}^g\\gamma)(x)=\\gamma(g^{-1}x)$. For a local labeling $\\beta:\\widetilde{\\mathcal F}_i\\to I$, the same inverse pullback defines $({}^g\\beta)(x)=\\beta(g^{-1}x)$ on $\\widetilde{\\mathcal F}_{gi}$.",
+      "id": "stabilizer-count",
+      "lean_fragment": "noncomputable def DeLasCuevasQuestion38.K {n : ℕ} {ω : Finset (Fin (n + 1)) → ℕ} (G : Type) [Group G]\n    (A : MulAction G (Fin (n + 1))) (B : MulAction G (DeLasCuevasQuestion38.Multifacet ω))\n    {ι : Type} (α : DeLasCuevasQuestion38.Multifacet ω → ι) : ℕ :=\n  Nat.card {γ : DeLasCuevasQuestion38.Multifacet ω → ι //\n    ∀ i, ∃ g : G, A.smul g i = i ∧\n      Subtype.restrict (fun x => i ∈ DeLasCuevasQuestion38.collapse x) (fun x => γ (B.smul g⁻¹ x)) =\n      Subtype.restrict (fun x => i ∈ DeLasCuevasQuestion38.collapse x) α}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The pair is factorizable if for every finite $I$ there are strictly positive real numbers $C^{[i]}_\\beta$ for all vertices $i$ and local labelings $\\beta:\\widetilde{\\mathcal F}_i\\to I$, such that",
+      "id": "finite-labels-and-positive-factors",
+      "lean_fragment": "  ∀ m : ℕ, ∃ C : (i : Fin (n + 1)) → (DeLasCuevasQuestion38.Incident ω i → Fin m) → ℝ,\n    (∀ i β, 0 < C i β) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nC^{[gi]}_{{}^g\\beta}=C^{[i]}_\\beta\n\\quad\\text{for all }g\\in G,\\ i\\in[n],\\ \\beta:\\widetilde{\\mathcal F}_i\\to I,\n$$",
+      "id": "factor-equivariance",
+      "lean_fragment": "    (∀ g i β, C (A.smul g i) (DeLasCuevasQuestion38.transport h g i β) = C i β) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\prod_{i\\in[n]} C^{[i]}_{\\alpha|_i}=K_\\alpha^{-1}\n\\quad\\text{for every }\\alpha:\\widetilde{\\mathcal F}\\to I.\n$$",
+      "id": "product-equations",
+      "lean_fragment": "    ∀ α, ∏ i, C i (Subtype.restrict (fun x => i ∈ DeLasCuevasQuestion38.collapse x) α) = (DeLasCuevasQuestion38.K G A B α : ℝ)⁻¹",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-76fe633f70ed45914c06d15787eca66674a01407",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target makes the weights, compatible actions, local stabilizer count, and shared positive equivariant family explicit. Its negation is the source’s requested existence statement.",
+      "credit": "Gemma De las Cuevas, Andreas Klingler, and Tim Netzer pose Question 38 in arXiv:2109.06680v2. The cited TrureTuring result supplies the doubled-triangle refutation of the universal target.",
+      "motivation": "The local normalization factors of Definition 36 are used to compare separable and sum-of-squares ranks in Proposition 39(iii)–(iv). Question 38 asks whether some allowed structure lacks those factors.",
+      "statement": "Is every pair $(\\Omega,G)$ satisfying the assumptions below factorizable?\n\nFor any finite index set $I$ and global labeling $\\alpha:\\widetilde{\\mathcal F}\\to I$, write $\\alpha|_i$ for its restriction to $\\widetilde{\\mathcal F}_i$. Set\n$$\nK_\\alpha =\n\\left|\\left\\{\\gamma:\\widetilde{\\mathcal F}\\to I \\ \\middle|\\\n\\forall i\\in[n]\\ \\exists g_i\\in G,\\quad\ng_i i=i\\ \\text{and}\\ ({}^{g_i}\\gamma)|_i=\\alpha|_i\n\\right\\}\\right|.\n$$\nHere $({}^g\\gamma)(x)=\\gamma(g^{-1}x)$. For a local labeling $\\beta:\\widetilde{\\mathcal F}_i\\to I$, the same inverse pullback defines $({}^g\\beta)(x)=\\beta(g^{-1}x)$ on $\\widetilde{\\mathcal F}_{gi}$.\n\nThe pair is factorizable if for every finite $I$ there are strictly positive real numbers $C^{[i]}_\\beta$ for all vertices $i$ and local labelings $\\beta:\\widetilde{\\mathcal F}_i\\to I$, such that\n$$\nC^{[gi]}_{{}^g\\beta}=C^{[i]}_\\beta\n\\quad\\text{for all }g\\in G,\\ i\\in[n],\\ \\beta:\\widetilde{\\mathcal F}_i\\to I,\n$$\nand\n$$\n\\prod_{i\\in[n]} C^{[i]}_{\\alpha|_i}=K_\\alpha^{-1}\n\\quad\\text{for every }\\alpha:\\widetilde{\\mathcal F}\\to I.\n$$\nA negative answer to the universal statement gives the non-factorizable structure asked for in Question 38.",
+      "title": "Are all weighted simplicial complexes with a finite group action factorizable?"
+    },
+    "zh": {
+      "contribution": "冻结目标明确了权函数、相容群作用、逐顶点稳定子计数和共用的正实等变因子族。该全称命题的否定正是原文的存在性提问。",
+      "credit": "Gemma De las Cuevas、Andreas Klingler 和 Tim Netzer 在 arXiv:2109.06680v2 提出第 38 问。固定 TrureTuring 声明用双重三角形否证了全称目标。",
+      "motivation": "论文命题 39(iii)–(iv) 使用定义 36 中的局部归一化因子比较可分秩与平方和秩。第 38 问询问是否存在缺少这类因子的相容结构。",
+      "statement": "满足下述假设的每个 $(\\Omega,G)$ 结构是否都可因子分解？\n\n对任意有限指标集 $I$ 和全局标记 $\\alpha:\\widetilde{\\mathcal F}\\to I$，记 $\\alpha|_i$ 为 $\\alpha$ 在 $\\widetilde{\\mathcal F}_i$ 上的限制。令\n$$\nK_\\alpha =\n\\left|\\left\\{\\gamma:\\widetilde{\\mathcal F}\\to I \\ \\middle|\\\n\\forall i\\in[n]\\ \\exists g_i\\in G,\\quad\ng_i i=i\\ \\text{且}\\ ({}^{g_i}\\gamma)|_i=\\alpha|_i\n\\right\\}\\right|.\n$$\n这里 $({}^g\\gamma)(x)=\\gamma(g^{-1}x)$。对局部标记 $\\beta:\\widetilde{\\mathcal F}_i\\to I$，同样通过逆元拉回在 $\\widetilde{\\mathcal F}_{gi}$ 上定义 $({}^g\\beta)(x)=\\beta(g^{-1}x)$。\n\n若对每个有限指标集 $I$，都能为每个顶点 $i$ 和每个局部标记 $\\beta:\\widetilde{\\mathcal F}_i\\to I$ 选取严格正的实数 $C^{[i]}_\\beta$，使得\n$$\nC^{[gi]}_{{}^g\\beta}=C^{[i]}_\\beta\n\\quad\\text{对所有 }g\\in G,\\ i\\in[n],\\ \\beta:\\widetilde{\\mathcal F}_i\\to I,\n$$\n并且\n$$\n\\prod_{i\\in[n]} C^{[i]}_{\\alpha|_i}=K_\\alpha^{-1}\n\\quad\\text{对所有 }\\alpha:\\widetilde{\\mathcal F}\\to I,\n$$\n则称该结构可因子分解。否证这一全称命题即给出第 38 问所求的不可因子分解结构。",
+      "title": "带有限群作用的加权单纯复形是否都可因子分解？"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-200031-1E7C-DeLasCuevasKlinglerNetzerFactorizability38",
+  "review_scope": {
+    "boundary_cases": "The statement includes n = 0, the trivial group, and Fin 0. Every vertex has an incident multifacet, so Fin 0 has no local or global labels. For each existing alpha, the identity witnesses ensure K_alpha ≥ 1.",
+    "correspondence": {
+      "conclusion": "Under these hypotheses the target asserts factorizability for each finite label set through a positive equivariant real factor family satisfying all product identities.",
+      "correspondence": "Finite index sets are represented by Fin m. At each vertex the stabilizer witness applies inverse pullback and the count records each qualifying global label once.",
+      "definitions": "Definition 1 supplies weighted complexes and multifacets. Definitions 3(ii), 4(i), and 36 supply pullback, compatible actions, and local factorization.",
+      "hypotheses": "For every n and weighted complex with positive singleton weights, the finite group actions preserve weights and commute with collapse.",
+      "reviewer": "site-review-n9IXIH0JH7BvN5ZcYQGWy9qKV9kMIS_d8EDJ37i-4iw",
+      "scope": "The target covers Definition 36 in full for the Q38 structures. Its universal polarity matches the upstream claim, so disproving it answers the paper’s existence question.",
+      "source_statement": "Question 38 on p. 28 asks whether there exist non-factorizable (Ω, G) structures. Section 7 on p. 38 repeats that question."
+    },
+    "dependencies": "The mathematical dependencies are natural divisibility, finite vertex subsets and actions, the explicit multifacet and incident types, inverse pullback, and real finite products. The upstream result is used in the solution file.",
+    "domains": "Vertices are Fin (n + 1), weights are natural numbers on all finite vertex subsets, and factors are real. A finite group can be represented on a small finite type by transport along a bijection.",
+    "nonvacuity": "The one-vertex complex of weight one with trivial actions is admissible. More generally, any existing global alpha qualifies for its own count, and singleton labels give genuine product equations.",
+    "preparer": "site-publication-76fe633f70ed45914c06d15787eca66674a01407",
+    "reviewer": "site-review-n9IXIH0JH7BvN5ZcYQGWy9qKV9kMIS_d8EDJ37i-4iw",
+    "source_sha256": "308c654739b7050f6daa96c07131d5c9d1590fd1bb35155272589afa9ae0965b",
+    "target_digest": "1b9530b2bd893b775bdc81db00036091e3ba759b2001141336aea570c5222655"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gemma De las Cuevas",
+      "Andreas Klingler",
+      "Tim Netzer"
+    ],
+    "locator": "arXiv:2109.06680v2, §4.1, Question 38, printed and PDF p. 28, “Are there non-factorizable (Ω, G) structures?” Definition 36 and Eq. (9) appear on p. 27. Section 7 repeats the question on p. 38.",
+    "path": "README.md",
+    "prior_credit": "De las Cuevas, Klingler and Netzer pose the existence question in Question 38. TrureTuring answers it affirmatively by refuting universal factorizability with a doubled triangle in D5.S3.Quantum.TensorNetworks.NonFactorizableDoubledTriangle.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+    "revision": "76fe633f70ed45914c06d15787eca66674a01407",
+    "sha256": "308c654739b7050f6daa96c07131d5c9d1590fd1bb35155272589afa9ae0965b"
+  },
+  "source_digest": "308c654739b7050f6daa96c07131d5c9d1590fd1bb35155272589afa9ae0965b",
+  "sources": {
+    "README.md": {
+      "sha256": "308c654739b7050f6daa96c07131d5c9d1590fd1bb35155272589afa9ae0965b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/- These definitions follow the TrureTuring formalization at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.\n   See D5/S3/Quantum/TensorNetworks/NonFactorizableDoubledTriangle.lean. -/\n\n/-- The divisibility condition and the source's standing singleton assumption. -/\ndef DeLasCuevasQuestion38.WeightedSimplicialComplex {n : ℕ} (ω : Finset (Fin (n + 1)) → ℕ) : Prop :=\n  (∀ S T, S ⊆ T → ω S ∣ ω T) ∧ ∀ i, ω {i} ≠ 0\n\n/-- Each facet has exactly its weight many distinct copies. -/\ndef DeLasCuevasQuestion38.Multifacet {n : ℕ} (ω : Finset (Fin (n + 1)) → ℕ) :=\n  Σ F : {S // Maximal (fun T => ω T ≠ 0) S}, Fin (ω F.val)\n\n/-- The collapse map forgets the copy index. -/\ndef DeLasCuevasQuestion38.collapse {n : ℕ} {ω : Finset (Fin (n + 1)) → ℕ}\n    (x : DeLasCuevasQuestion38.Multifacet ω) : Finset (Fin (n + 1)) := x.1.val\n\n/-- The local multifacets at a vertex. -/\ndef DeLasCuevasQuestion38.Incident {n : ℕ} (ω : Finset (Fin (n + 1)) → ℕ) (i : Fin (n + 1)) :=\n  {x : DeLasCuevasQuestion38.Multifacet ω // i ∈ DeLasCuevasQuestion38.collapse x}\n\n/-- Both invariance of weights and linearity of collapse are required. -/\ndef DeLasCuevasQuestion38.Compatible {n : ℕ} (ω : Finset (Fin (n + 1)) → ℕ) (G : Type) [Group G]\n    (A : MulAction G (Fin (n + 1))) (B : MulAction G (DeLasCuevasQuestion38.Multifacet ω)) : Prop :=\n  letI := A\n  letI := B\n  (∀ (g : G) (S : Finset (Fin (n + 1))), ω (S.image (g • ·)) = ω S) ∧\n    ∀ (g : G) (x : DeLasCuevasQuestion38.Multifacet ω), DeLasCuevasQuestion38.collapse (g • x) = (DeLasCuevasQuestion38.collapse x).image (g • ·)\n\n/-- Collapse linearity makes inverse pullback well defined on local labelings. -/\ndef DeLasCuevasQuestion38.transport {n : ℕ} {ω : Finset (Fin (n + 1)) → ℕ} {G : Type} [Group G]\n    {A : MulAction G (Fin (n + 1))} {B : MulAction G (DeLasCuevasQuestion38.Multifacet ω)}\n    (h : DeLasCuevasQuestion38.Compatible ω G A B) {ι : Type} (g : G) (i : Fin (n + 1))\n    (β : DeLasCuevasQuestion38.Incident ω i → ι) : DeLasCuevasQuestion38.Incident ω (A.smul g i) → ι :=\n  letI := A\n  letI := B\n  fun x => β ⟨g⁻¹ • x.val, by\n    rw [h.2]\n    exact Finset.mem_image.mpr ⟨g • i, x.property, inv_smul_smul g i⟩⟩\n\n/-- The source's cardinality, with an independently chosen stabilizer at each vertex. -/\nnoncomputable def DeLasCuevasQuestion38.K {n : ℕ} {ω : Finset (Fin (n + 1)) → ℕ} (G : Type) [Group G]\n    (A : MulAction G (Fin (n + 1))) (B : MulAction G (DeLasCuevasQuestion38.Multifacet ω))\n    {ι : Type} (α : DeLasCuevasQuestion38.Multifacet ω → ι) : ℕ :=\n  Nat.card {γ : DeLasCuevasQuestion38.Multifacet ω → ι //\n    ∀ i, ∃ g : G, A.smul g i = i ∧\n      Subtype.restrict (fun x => i ∈ DeLasCuevasQuestion38.collapse x) (fun x => γ (B.smul g⁻¹ x)) =\n      Subtype.restrict (fun x => i ∈ DeLasCuevasQuestion38.collapse x) α}\n\n/-- Finite index sets are represented by `Fin m`, including the empty index set. -/\ndef DeLasCuevasQuestion38.Factorizable {n : ℕ} (ω : Finset (Fin (n + 1)) → ℕ) (G : Type) [Group G]\n    [Fintype G] (A : MulAction G (Fin (n + 1))) (B : MulAction G (DeLasCuevasQuestion38.Multifacet ω))\n    (h : DeLasCuevasQuestion38.Compatible ω G A B) : Prop :=\n  ∀ m : ℕ, ∃ C : (i : Fin (n + 1)) → (DeLasCuevasQuestion38.Incident ω i → Fin m) → ℝ,\n    (∀ i β, 0 < C i β) ∧\n    (∀ g i β, C (A.smul g i) (DeLasCuevasQuestion38.transport h g i β) = C i β) ∧\n    ∀ α, ∏ i, C i (Subtype.restrict (fun x => i ∈ DeLasCuevasQuestion38.collapse x) α) = (DeLasCuevasQuestion38.K G A B α : ℝ)⁻¹\n\n/-- The universal assertion whose negation answers the source's question. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (ω : Finset (Fin (n + 1)) → ℕ), DeLasCuevasQuestion38.WeightedSimplicialComplex ω →\n    ∀ (G : Type) [Group G] [Fintype G]\n      (A : MulAction G (Fin (n + 1))) (B : MulAction G (DeLasCuevasQuestion38.Multifacet ω))\n      (h : DeLasCuevasQuestion38.Compatible ω G A B),\n      DeLasCuevasQuestion38.Factorizable ω G A B h\n",
+    "state": "preparing",
+    "target_digest": "1b9530b2bd893b775bdc81db00036091e3ba759b2001141336aea570c5222655"
+  },
+  "target_id": "proposition"
+}
