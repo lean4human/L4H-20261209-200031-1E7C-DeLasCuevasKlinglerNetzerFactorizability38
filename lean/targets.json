@@ -9,5 +9,35 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-200031-1E7C-DeLasCuevasKlinglerNetzerFactorizability38",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is every pair $(\\Omega,G)$ satisfying the assumptions below factorizable?\n\nFor any finite index set $I$ and global labeling $\\alpha:\\widetilde{\\mathcal F}\\to I$, write $\\alpha|_i$ for its restriction to $\\widetilde{\\mathcal F}_i$. Set\n$$\nK_\\alpha =\n\\left|\\left\\{\\gamma:\\widetilde{\\mathcal F}\\to I \\ \\middle|\\\n\\forall i\\in[n]\\ \\exists g_i\\in G,\\quad\ng_i i=i\\ \\text{and}\\ ({}^{g_i}\\gamma)|_i=\\alpha|_i\n\\right\\}\\right|.\n$$\nHere $({}^g\\gamma)(x)=\\gamma(g^{-1}x)$. For a local labeling $\\beta:\\widetilde{\\mathcal F}_i\\to I$, the same inverse pullback defines $({}^g\\beta)(x)=\\beta(g^{-1}x)$ on $\\widetilde{\\mathcal F}_{gi}$.\n\nThe pair is factorizable if for every finite $I$ there are strictly positive real numbers $C^{[i]}_\\beta$ for all vertices $i$ and local labelings $\\beta:\\widetilde{\\mathcal F}_i\\to I$, such that\n$$\nC^{[gi]}_{{}^g\\beta}=C^{[i]}_\\beta\n\\quad\\text{for all }g\\in G,\\ i\\in[n],\\ \\beta:\\widetilde{\\mathcal F}_i\\to I,\n$$\nand\n$$\n\\prod_{i\\in[n]} C^{[i]}_{\\alpha|_i}=K_\\alpha^{-1}\n\\quad\\text{for every }\\alpha:\\widetilde{\\mathcal F}\\to I.\n$$\nA negative answer to the universal statement gives the non-factorizable structure asked for in Question 38.",
+          "title": "Are all weighted simplicial complexes with a finite group action factorizable?",
+          "value": "Factorizability supplies invariant local normalization factors used in the comparison between sum-of-squares rank and separable rank in Proposition 39(iii)–(iv). The question tests whether these factors exist for every compatible action."
+        },
+        "zh": {
+          "statement": "满足下述假设的每个 $(\\Omega,G)$ 结构是否都可因子分解？\n\n对任意有限指标集 $I$ 和全局标记 $\\alpha:\\widetilde{\\mathcal F}\\to I$，记 $\\alpha|_i$ 为 $\\alpha$ 在 $\\widetilde{\\mathcal F}_i$ 上的限制。令\n$$\nK_\\alpha =\n\\left|\\left\\{\\gamma:\\widetilde{\\mathcal F}\\to I \\ \\middle|\\\n\\forall i\\in[n]\\ \\exists g_i\\in G,\\quad\ng_i i=i\\ \\text{且}\\ ({}^{g_i}\\gamma)|_i=\\alpha|_i\n\\right\\}\\right|.\n$$\n这里 $({}^g\\gamma)(x)=\\gamma(g^{-1}x)$。对局部标记 $\\beta:\\widetilde{\\mathcal F}_i\\to I$，同样通过逆元拉回在 $\\widetilde{\\mathcal F}_{gi}$ 上定义 $({}^g\\beta)(x)=\\beta(g^{-1}x)$。\n\n若对每个有限指标集 $I$，都能为每个顶点 $i$ 和每个局部标记 $\\beta:\\widetilde{\\mathcal F}_i\\to I$ 选取严格正的实数 $C^{[i]}_\\beta$，使得\n$$\nC^{[gi]}_{{}^g\\beta}=C^{[i]}_\\beta\n\\quad\\text{对所有 }g\\in G,\\ i\\in[n],\\ \\beta:\\widetilde{\\mathcal F}_i\\to I,\n$$\n并且\n$$\n\\prod_{i\\in[n]} C^{[i]}_{\\alpha|_i}=K_\\alpha^{-1}\n\\quad\\text{对所有 }\\alpha:\\widetilde{\\mathcal F}\\to I,\n$$\n则称该结构可因子分解。否证这一全称命题即给出第 38 问所求的不可因子分解结构。",
+          "title": "带有限群作用的加权单纯复形是否都可因子分解？",
+          "value": "可因子分解性为命题 39(iii)–(iv) 中平方和秩与可分秩的比较提供不变的局部归一化因子。第 38 问考察每个相容群作用是否都允许选取这样的因子。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gemma De las Cuevas",
+          "Andreas Klingler",
+          "Tim Netzer"
+        ],
+        "locator": "arXiv:2109.06680v2, §4.1, Question 38, printed and PDF p. 28, “Are there non-factorizable (Ω, G) structures?” Definition 36 and Eq. (9) appear on p. 27. Section 7 repeats the question on p. 38.",
+        "path": "README.md",
+        "prior_credit": "De las Cuevas, Klingler and Netzer pose the existence question in Question 38. TrureTuring answers it affirmatively by refuting universal factorizability with a doubled triangle in D5.S3.Quantum.TensorNetworks.NonFactorizableDoubledTriangle.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "revision": "76fe633f70ed45914c06d15787eca66674a01407",
+        "sha256": "308c654739b7050f6daa96c07131d5c9d1590fd1bb35155272589afa9ae0965b"
+      },
+      "state": "preparing",
+      "target_digest": "1b9530b2bd893b775bdc81db00036091e3ba759b2001141336aea570c5222655"
+    }
+  }
 }
