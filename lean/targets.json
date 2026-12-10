@@ -24,6 +24,30 @@
           "value": "可因子分解性为命题 39(iii)–(iv) 中平方和秩与可分秩的比较提供不变的局部归一化因子。第 38 问考察每个相容群作用是否都允许选取这样的因子。"
         }
       },
+      "review": {
+        "boundary_cases": "The statement includes n = 0, the trivial group, and Fin 0. Every vertex has an incident multifacet, so Fin 0 has no local or global labels. For each existing alpha, the identity witnesses ensure K_alpha ≥ 1.",
+        "correspondence": {
+          "conclusion": "Under these hypotheses the target asserts factorizability for each finite label set through a positive equivariant real factor family satisfying all product identities.",
+          "correspondence": "Finite index sets are represented by Fin m. At each vertex the stabilizer witness applies inverse pullback and the count records each qualifying global label once.",
+          "definitions": "Definition 1 supplies weighted complexes and multifacets. Definitions 3(ii), 4(i), and 36 supply pullback, compatible actions, and local factorization.",
+          "hypotheses": "For every n and weighted complex with positive singleton weights, the finite group actions preserve weights and commute with collapse.",
+          "reviewer": "site-review-n9IXIH0JH7BvN5ZcYQGWy9qKV9kMIS_d8EDJ37i-4iw",
+          "scope": "The target covers Definition 36 in full for the Q38 structures. Its universal polarity matches the upstream claim, so disproving it answers the paper’s existence question.",
+          "source_statement": "Question 38 on p. 28 asks whether there exist non-factorizable (Ω, G) structures. Section 7 on p. 38 repeats that question."
+        },
+        "dependencies": "The mathematical dependencies are natural divisibility, finite vertex subsets and actions, the explicit multifacet and incident types, inverse pullback, and real finite products. The upstream result is used in the solution file.",
+        "domains": "Vertices are Fin (n + 1), weights are natural numbers on all finite vertex subsets, and factors are real. A finite group can be represented on a small finite type by transport along a bijection.",
+        "evidence": {
+          "audit_sha256": "50ac96656ecbabdef08e19c82ffd5462385e3cd8f03d27bfa0a165814c2e6a69",
+          "owner_pull_request": 1,
+          "proposal_sha256": "45253ab4ebbbe40c92956f11e183dc275ba924e9f668a49a0b87e1223020fe06"
+        },
+        "nonvacuity": "The one-vertex complex of weight one with trivial actions is admissible. More generally, any existing global alpha qualifies for its own count, and singleton labels give genuine product equations.",
+        "preparer": "site-publication-76fe633f70ed45914c06d15787eca66674a01407",
+        "reviewer": "site-review-n9IXIH0JH7BvN5ZcYQGWy9qKV9kMIS_d8EDJ37i-4iw",
+        "source_sha256": "308c654739b7050f6daa96c07131d5c9d1590fd1bb35155272589afa9ae0965b",
+        "target_digest": "1b9530b2bd893b775bdc81db00036091e3ba759b2001141336aea570c5222655"
+      },
       "source": {
         "authors": [
           "Gemma De las Cuevas",
@@ -36,7 +60,7 @@
         "revision": "76fe633f70ed45914c06d15787eca66674a01407",
         "sha256": "308c654739b7050f6daa96c07131d5c9d1590fd1bb35155272589afa9ae0965b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1b9530b2bd893b775bdc81db00036091e3ba759b2001141336aea570c5222655"
     }
   }
